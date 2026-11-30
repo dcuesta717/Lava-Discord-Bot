@@ -1,4 +1,4 @@
-# Graph Report - Lava-Discord-Bot  (2026-11-29)
+# Graph Report - Lava-Discord-Bot  (2026-11-30)
 
 ## Corpus Check
 - cluster-only mode — file stats not available
@@ -9,7 +9,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `a40a1349`
+- Built from commit: `2b6c0fd0`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
