@@ -1,31 +1,31 @@
-# Graph Report - Lava-Discord-Bot  (2026-12-27)
+# Graph Report - Lava-Discord-Bot  (2026-12-28)
 
 ## Corpus Check
 - cluster-only mode — file stats not available
 
 ## Summary
-- 1301 nodes · 2184 edges · 110 communities (84 shown, 26 thin omitted)
+- 1301 nodes · 2184 edges · 112 communities (84 shown, 28 thin omitted)
 - Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 148 edges (avg confidence: 0.88)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `c793bccc`
+- Built from commit: `806cb86f`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - BotContext
-- package.json
+- main
 - aaron-pilk/model.yaml
 - Apify
-- captions/index.ts
+- events.ts
 - 2. Frame-by-frame walkthrough
-- format
+- loadPrompt
 - Bryce Nelson — profile
 - bryce-nelson/model.yaml
 - compilerOptions
 - plans.ts
-- dependencies
+- package.json
 - Incident — the Content Library folders emptied twice (Sep 17, 2026, evening)
 - Caption voice system — how captions don't sound like AI
 - Voice — <display name>
@@ -37,7 +37,7 @@
 - caption.generate.md
 - persona.system.md
 - lava-discord-bot
-- apify-client
+- Content Library — the agency inspiration folders
 - _template/model.yaml
 - register
 - Discord server template
@@ -81,7 +81,7 @@
 - events
 - instagram
 - instagram
-- anthropic.ts
+- register
 - Creator archetypes ("buckets") — Dan's niche profiles for the girls
 - Caption examples
 - Staff notes — Bryce Nelson (private — fed to the persona as background, never quoted to her)
@@ -92,9 +92,11 @@
 - FAQ — what Lava Bot may answer on Dan's behalf
 - src/index.ts
 - away/index.ts
-- scripts
+- register
 - loadWindow
 - library/index.ts
+- new-model.ts
+- register
 - setup-server.ts
 - buckets
 - bryce
@@ -119,7 +121,7 @@
 ## God Nodes (most connected - your core abstractions)
 1. `register()` - 55 edges
 2. `register()` - 44 edges
-3. `BotContext` - 39 edges
+3. `BotContext` - 38 edges
 4. `loadPrompt()` - 36 edges
 5. `registerPlans()` - 28 edges
 6. `discord.js` - 27 edges
@@ -143,15 +145,15 @@
 ## Import Cycles
 - None detected.
 
-## Communities (110 total, 26 thin omitted)
+## Communities (112 total, 28 thin omitted)
 
 ### Community 0 - "BotContext"
-Cohesion: 0.11
-Nodes (17): loadEvents(), logEvent(), BotContext, register(), register(), generate(), occurrence(), sendDue() (+9 more)
-
-### Community 1 - "package.json"
 Cohesion: 0.16
-Nodes (15): devDependencies, tsx@^4.19.1, @types/luxon@^3.4.2, @types/node@^20.16.10, typescript@^5.6.2, engines, node, name (+7 more)
+Nodes (7): BotContext, register(), card(), register(), register(), register(), register()
+
+### Community 1 - "main"
+Cohesion: 0.11
+Nodes (6): ModelRegistry, explainDbError(), explainDiscordError(), main(), Settings, Timers
 
 ### Community 2 - "aaron-pilk/model.yaml"
 Cohesion: 0.05
@@ -161,17 +163,17 @@ Nodes (43): active, caption, lowercase, max_chars, max_emoji, max_hashtags, cust
 Cohesion: 0.29
 Nodes (3): Apify, normalize(), num()
 
-### Community 4 - "captions/index.ts"
-Cohesion: 0.06
-Nodes (34): dst, [slug, displayName, code], src, yaml, yamlPath, EventDef, EVENTS_FILE, eventSchema (+26 more)
+### Community 4 - "events.ts"
+Cohesion: 0.25
+Nodes (8): EventDef, EVENTS_FILE, eventSchema, EventsConfig, nextOccurrence(), nthWeekday(), ruleSchema, schema
 
 ### Community 5 - "2. Frame-by-frame walkthrough"
 Cohesion: 0.17
 Nodes (12): 2.10 — 1:26–1:45 · Google Drive "Content House" folder, 2.11 — 1:47–1:52 · Back to Discord → `#💵-invoices`, 2.1 — 0:00–0:03 · Server sidebar, 2.2 — 0:03–0:14 · `#💬-general-chat` (scrolled bottom → top), 2.3 — 0:14–0:27 · `reels-copy-board` (Forum channel), 2.4 — 0:27–0:29 · `#🌸-custom`, 2.5 — 0:29–0:39 · `#🔔-notification`, 2.6 — 0:39–0:47 · `#📚-ressources` (+4 more)
 
-### Community 6 - "format"
-Cohesion: 0.83
-Nodes (4): format(), delta(), n(), num()
+### Community 6 - "loadPrompt"
+Cohesion: 0.39
+Nodes (9): loadPrompt(), previousWeekRange(), register(), format(), delta(), n(), num(), handleScreenshot() (+1 more)
 
 ### Community 7 - "Bryce Nelson — profile"
 Cohesion: 0.12
@@ -186,12 +188,12 @@ Cohesion: 0.15
 Nodes (12): compilerOptions, esModuleInterop, forceConsistentCasingInFileNames, module, moduleResolution, outDir, resolveJsonModule, rootDir (+4 more)
 
 ### Community 10 - "plans.ts"
-Cohesion: 0.06
-Nodes (55): CLAUDE.md — working rules for Claude Code in this repo, Conventions, How to work with the owners (permanent), Knowledge graph (graphify) — use it before grepping, Known sharp edges (documented, unfixed by order — see the backlog for line numbers), Non-negotiables, STANDING ORDERS (read first), What this is (+47 more)
+Cohesion: 0.08
+Nodes (45): CLAUDE.md — working rules for Claude Code in this repo, Conventions, How to work with the owners (permanent), Knowledge graph (graphify) — use it before grepping, Known sharp edges (documented, unfixed by order — see the backlog for line numbers), Non-negotiables, STANDING ORDERS (read first), What this is (+37 more)
 
-### Community 11 - "dependencies"
-Cohesion: 0.11
-Nodes (18): dependencies, cron@^3.1.7, discord.js@^14.16.3, dotenv@^16.4.5, googleapis@^144.0.0, luxon@^3.5.0, @notionhq/client@^2.2.15, pino@^9.4.0 (+10 more)
+### Community 11 - "package.json"
+Cohesion: 0.05
+Nodes (50): dependencies, @anthropic-ai/sdk@^0.30.0, apify-client@^2.9.5, cron@^3.1.7, discord.js@^14.16.3, dotenv@^16.4.5, googleapis@^144.0.0, jsonrepair@^3.15.0 (+42 more)
 
 ### Community 12 - "Incident — the Content Library folders emptied twice (Sep 17, 2026, evening)"
 Cohesion: 0.25
@@ -209,21 +211,17 @@ Nodes (8): 3 captions someone wrote for her that she HATED (so we know the failu
 Cohesion: 0.22
 Nodes (8): build, buildCommand, builder, deploy, restartPolicyMaxRetries, restartPolicyType, startCommand, $schema
 
-### Community 16 - "register"
-Cohesion: 0.33
-Nodes (3): runAgent(), register(), recentHistory()
-
 ### Community 17 - "register"
 Cohesion: 0.05
-Nodes (63): 6. Spam & duplicate sends, yaml, apify, env, limit, model, path, posts (+55 more)
+Nodes (64): 6. Spam & duplicate sends, yaml, apify, env, limit, model, path, posts (+56 more)
 
 ### Community 18 - "_template/voice/banned-phrases.md"
 Cohesion: 0.25
 Nodes (7): allow: obsessed, "allow: <phrase>" whitelists a GLOBAL rule for this model (e.g. she genuinely says "obsessed")., examples — replace with hers, One per line. Plain text = case-insensitive substring. "re:" prefix = regex., Per-model banned phrases (adds to prompts/slop-blocklist.txt), re:\bgirls? night\b, so cute
 
 ### Community 19 - "register-commands.ts"
-Cohesion: 0.11
-Nodes (26): discord.js, body, client, ctx, db, env, rest, cache (+18 more)
+Cohesion: 0.13
+Nodes (15): discord.js, body, client, ctx, db, env, rest, fmtLocal() (+7 more)
 
 ### Community 20 - "caption.generate.md"
 Cohesion: 0.29
@@ -237,17 +235,17 @@ Nodes (6): CONTEXT (facts you may use — nothing else), Hard rules (these overr
 Cohesion: 0.29
 Nodes (6): Knowledge graph (graphify), lava-discord-bot, Layout, Modules, Quick start, Roles
 
-### Community 23 - "apify-client"
-Cohesion: 0.33
-Nodes (4): apify-client@^2.9.5, postgres@^3.4.9, apify-client, postgres
+### Community 23 - "Content Library — the agency inspiration folders"
+Cohesion: 0.18
+Nodes (10): Classification, Content Library — the agency inspiration folders, Cost, Dan's saved collections → the library (and what the bot learns from them), Data, House rules — reject by default; US, English, women only, sex appeal required, Not (yet) done, Seeds, archetypes and discovery (Nov 18, 2026) (+2 more)
 
 ### Community 24 - "_template/model.yaml"
 Cohesion: 0.05
 Nodes (42): active, caption, lowercase, max_chars, max_emoji, max_hashtags, custom, general (+34 more)
 
 ### Community 25 - "register"
-Cohesion: 0.07
-Nodes (58): 1. Safety / destructive actions, 2. Restart & concurrency resilience, 3. Data integrity, 4. Silent failures & visibility, 5. Learning & classification tuning *(owner decisions; nothing changes during the window)*, 7. Config & human-ownership, Added while reading, Backlog — after the tuning window (verified against main @ 01bbe2b, 2026-09-18) (+50 more)
+Cohesion: 0.06
+Nodes (61): 1. Safety / destructive actions, 2. Restart & concurrency resilience, 3. Data integrity, 4. Silent failures & visibility, 5. Learning & classification tuning *(owner decisions; nothing changes during the window)*, 7. Config & human-ownership, Added while reading, Backlog — after the tuning window (verified against main @ 01bbe2b, 2026-09-18) (+53 more)
 
 ### Community 26 - "Discord server template"
 Cohesion: 0.40
@@ -294,8 +292,8 @@ Cohesion: 0.08
 Nodes (24): batch, emoji, grow, enabled, max_age_hours, min_score, per_section, intro (+16 more)
 
 ### Community 51 - "Claude"
-Cohesion: 0.24
-Nodes (3): Claude, ask(), parseJson()
+Cohesion: 0.15
+Nodes (8): AgentResult, AgentTool, Claude, ask(), ClaudeOpts, ImageInput, parseJson(), runAgent()
 
 ### Community 52 - "Voice — Bryce Nelson"
 Cohesion: 0.22
@@ -357,9 +355,9 @@ Nodes (10): instagram, hashtags, min_views, results_per_query, seed_accounts, ti
 Cohesion: 0.18
 Nodes (10): instagram, hashtags, min_views, results_per_query, seed_accounts, tiktok, hashtags, min_views (+2 more)
 
-### Community 76 - "anthropic.ts"
-Cohesion: 0.22
-Nodes (8): @anthropic-ai/sdk@^0.30.0, jsonrepair@^3.15.0, @anthropic-ai/sdk, jsonrepair, AgentResult, AgentTool, ClaudeOpts, ImageInput
+### Community 76 - "register"
+Cohesion: 0.28
+Nodes (4): register(), ensureCategory(), ensureStructure(), ensureText()
 
 ### Community 77 - "Creator archetypes ("buckets") — Dan's niche profiles for the girls"
 Cohesion: 0.40
@@ -382,28 +380,32 @@ Cohesion: 0.29
 Nodes (6): Admin, Content & posting, FAQ — what Lava Bot may answer on Dan's behalf, Lives, Never answer (always escalate to Dan/Marissa), Requests from the team
 
 ### Community 85 - "src/index.ts"
-Cohesion: 0.06
-Nodes (24): ModelRegistry, DB, migrate(), MIGRATIONS_DIR, openDb(), createClient(), Action, CommandBuilder (+16 more)
+Cohesion: 0.10
+Nodes (18): DB, logEvent(), migrate(), MIGRATIONS_DIR, createClient(), Action, CommandBuilder, CommandHandler (+10 more)
 
 ### Community 86 - "away/index.ts"
 Cohesion: 0.36
 Nodes (11): PREFIX(), register(), context(), cover(), delayMin(), faq(), handleDm(), mode() (+3 more)
 
-### Community 87 - "scripts"
-Cohesion: 0.22
-Nodes (9): scripts, build, dev, import-captions, new-model, register-commands, setup-server, start (+1 more)
+### Community 87 - "register"
+Cohesion: 0.52
+Nodes (7): loadEvents(), register(), generate(), occurrence(), sendDue(), sendFor(), upcoming()
 
 ### Community 88 - "loadWindow"
-Cohesion: 0.24
-Nodes (8): chunk(), describe(), fmt(), loadWindow(), at(), inRange(), modelReport(), ownersDigest()
+Cohesion: 0.19
+Nodes (14): loadLibrary(), setLanes(), chunk(), register(), describe(), fmt(), labelPosts(), loadWindow() (+6 more)
 
 ### Community 89 - "library/index.ts"
 Cohesion: 0.05
 Nodes (42): RFC-4180, Genre, genreSchema, LIBRARY_FILE, LibraryConfig, schema, TAGGED_GENRES, INDUSTRY (+34 more)
 
+### Community 90 - "new-model.ts"
+Cohesion: 0.33
+Nodes (5): dst, [slug, displayName, code], src, yaml, yamlPath
+
 ### Community 92 - "setup-server.ts"
-Cohesion: 0.13
-Nodes (14): client, db, env, model, settings, [slug, userId], staffIds, anthropicKey (+6 more)
+Cohesion: 0.12
+Nodes (15): client, db, env, model, settings, [slug, userId], staffIds, anthropicKey (+7 more)
 
 ### Community 93 - "buckets"
 Cohesion: 0.29
@@ -414,8 +416,8 @@ Cohesion: 0.33
 Nodes (6): bucket, instagram, lanes, note, references, bryce
 
 ### Community 95 - "models.ts"
-Cohesion: 0.13
-Nodes (16): luxon, channels, loadModels(), Model, ModelConfig, ModelFiles, MODELS_DIR, modelSchema (+8 more)
+Cohesion: 0.09
+Nodes (30): luxon, channels, loadModels(), Model, ModelConfig, ModelFiles, modelSchema, readIf() (+22 more)
 
 ### Community 96 - "girls"
 Cohesion: 0.33
@@ -483,22 +485,22 @@ Nodes (4): Architecture, Build order (each is a day or less), Deliberate non-goa
 
 ## Knowledge Gaps
 - **1 isolated node(s):** `RFC-4180`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 754 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **26 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 749 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **28 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `register()` connect `register` to `BotContext`, `plans.ts`, `register`, `register-commands.ts`, `src/index.ts`, `library/index.ts`?**
-  _High betweenness centrality (0.033) - this node is a cross-community bridge._
+- **Why does `register()` connect `register` to `BotContext`, `loadPrompt`, `plans.ts`, `register`, `register`, `src/index.ts`, `loadWindow`, `library/index.ts`?**
+  _High betweenness centrality (0.027) - this node is a cross-community bridge._
 - **Are the 9 inferred relationships involving `register()` (e.g. with `.action()` and `.ch()`) actually correct?**
   _`register()` has 9 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `RFC-4180` to the rest of the system?**
   _1 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `BotContext` be split into smaller, more focused modules?**
-  _Cohesion score 0.1076923076923077 - nodes in this community are weakly interconnected._
-- **Why does `industryLens()` connect `library/index.ts` to `BotContext`, `plans.ts`, `register`, `register`, `models.ts`?**
-  _High betweenness centrality (0.025) - this node is a cross-community bridge._
+- **Should `main` be split into smaller, more focused modules?**
+  _Cohesion score 0.11231884057971014 - nodes in this community are weakly interconnected._
+- **Why does `discord.js` connect `register-commands.ts` to `plans.ts`, `package.json`, `register`, `Claude`, `src/index.ts`, `library/index.ts`, `setup-server.ts`, `models.ts`?**
+  _High betweenness centrality (0.027) - this node is a cross-community bridge._
 - **Are the 12 inferred relationships involving `register()` (e.g. with `.action()` and `.ch()`) actually correct?**
   _`register()` has 12 INFERRED edges - model-reasoned connections that need verification._
 - **Should `aaron-pilk/model.yaml` be split into smaller, more focused modules?**
